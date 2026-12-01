@@ -1086,16 +1086,10 @@ h2{font-size:25px;letter-spacing:-.02em}
 #dash .ib,#dash .up,#dash .gc,#dash .sv,#dash .gh,#dash .ms,#dash .ln,#dash .hb,#dash .fol,#dash .dchips button,#dash .ftb button,#dash .tlt button,#dash .tca2 button,#dash .fdr .ci{transition:transform .4s var(--spring),box-shadow .3s,background-color .25s,color .2s,border-color .25s,opacity .2s}
 #dash .ib:active,#dash .up:active,#dash .gc:active,#dash .sv:active,#dash .gh:active,#dash .ms:active,#dash .ln:active,#dash .hb:active,#dash .fol:active,#dash .dchips button:active,#dash .tca2 button:active,#dash .ftb button:active,#dash .tlt button:active{transform:scale(.92)}
 #dash .ib:hover,#dash .sv:hover{transform:translateY(-2px) scale(1.04)}
-#dash .card{animation:up3 .5s var(--smooth) backwards;animation-delay:calc(min(var(--n),10)*35ms);transition:transform .35s var(--spring),border-color .25s}
-#dash #grid.ng .card{animation:none}
-#dash .card:hover{transform:translateY(-5px)}
-#dash .bi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .7s var(--smooth)}
-#dash .bn::before{z-index:1}
-#dash .bn span{z-index:2}
-#dash .card:hover .bi{transform:scale(1.06)}
-body.scr #dash .card,body.scr #dash .tc{pointer-events:none}
-#dash .tc{animation:up3 .45s var(--smooth) backwards;animation-delay:calc(min(var(--n),8)*40ms)}
-#dash .dview.on{animation:fi .3s}
+#dash .card{animation:up2 .6s var(--spring) backwards;animation-delay:calc(min(var(--n),10)*40ms);transition:transform .45s var(--spring),border .3s,box-shadow .3s}
+#dash .card:hover{transform:translateY(-8px) scale(1.012)}
+#dash .tc{animation:up2 .55s var(--spring) backwards;animation-delay:calc(min(var(--n),8)*45ms)}
+#dash .dview.on{animation:vin .5s var(--spring) backwards}
 #dash #v-feed.on{animation:fi .3s}
 #dash .vw.on{animation:vin .45s var(--spring) backwards}
 #dash .dd.on{animation:ddin .4s var(--spring)}
@@ -1105,7 +1099,6 @@ body.scr #dash .card,body.scr #dash .tc{pointer-events:none}
 #dash .fdr .pp svg,#dash .tca2 .pp svg,#dash .act .pp svg{animation:hb .65s var(--spring)}
 #dash .rp.pp svg{animation:spin .7s var(--spring)!important}
 .toast{transition:transform .5s var(--spring),opacity .25s!important}
-@keyframes up3{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes up2{from{opacity:0;transform:translateY(26px) scale(.94)}to{opacity:1;transform:none}}
 @keyframes vin{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
 @keyframes ddin{from{opacity:0;transform:translateY(-8px) scale(.95)}to{opacity:1;transform:none}}
@@ -1162,6 +1155,41 @@ body.scr #dash .card,body.scr #dash .tc{pointer-events:none}
 .cdl{display:flex;gap:8px}.cdl input{flex:1;min-width:0;background:var(--gl);border:1px solid var(--gl2);border-radius:12px;padding:10px 12px;color:var(--fg);font-size:13px}.cdl button,.cdc .sv{height:40px;padding:0 16px;border-radius:12px;background:var(--grad);color:#000;font-weight:700;font-size:13px}
 @media (prefers-reduced-motion:reduce){#dash *,.gls *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 body.glo #cliB{display:none}
+
+/* ===== v11: social sign-in buttons (UI skeleton) ===== */
+.sso{display:grid;gap:10px;margin-top:4px}
+.sso.row3{grid-template-columns:repeat(3,1fr);margin:0 0 4px}
+.ssb{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);font-weight:600;font-size:15px;letter-spacing:-.01em;white-space:nowrap;-webkit-tap-highlight-color:transparent;touch-action:manipulation;contain:layout paint style;transform:translateZ(0);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+@media (hover:hover){.ssb:hover{transform:translateY(-2px)}}
+.ssb:active{transform:scale(.97)}
+.ssb:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.ssbi{position:relative;width:20px;height:20px;display:grid;place-items:center;flex:none}
+.ssbi svg{width:20px;height:20px}
+.ssb-google{background:#fff;color:#1f1f1f;border-color:#dadce0}
+.ssb-facebook{background:#1877F2;color:#fff;border-color:#1877F2}
+.ssb-apple{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.ssb.busy{pointer-events:none}
+.ssb.busy .ssbi svg{opacity:0}
+.ssb.busy .ssbi::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-top-color:transparent;animation:ssbs .7s linear infinite}
+@keyframes ssbs{to{transform:rotate(360deg)}}
+@media (max-width:380px){.sso.row3 .ssbt{display:none}}
+
+/* ===== v12: Google sign-in ===== */
+.view{will-change:scroll-position;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.app.scr .hero *{animation-play-state:paused!important}
+.sso{contain:layout style}
+.sserr{grid-column:1/-1;display:none;border:1px solid #ff5d5d66;background:#ff5d5d14;border-radius:12px;padding:12px 14px;margin:0 0 10px;font-size:13px;line-height:1.45}
+.sserr.on{display:block;animation:fi .25s}
+.sserr b{display:block;color:#ff7b7b;margin-bottom:2px;font-size:13.5px}
+.sserr code{display:block;margin-top:6px;font:11px/1.4 ui-monospace,Menlo,monospace;color:var(--mut);word-break:break-word}
+.sserr button{float:right;color:var(--mut);font-size:16px;line-height:1;margin:-2px -4px 0 8px}
+.gbn{border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:11px 13px;margin:0 0 16px;font-size:13px;display:flex;gap:10px;align-items:center}
+.gbn svg{width:20px;height:20px;flex:none}
+.gm{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:#000b;animation:fi .2s}
+.gmc{width:100%;max-width:380px;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:22px}
+.gmc h3{margin:0 0 4px;font-size:18px}.gmc p{margin:0 0 14px;color:var(--mut);font-size:13px}
+.gmc input{width:100%;height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);padding:0 12px;font-size:15px;margin-bottom:6px}
+.gme{min-height:18px;color:#ff7b7b;font-size:12.5px;margin-bottom:8px}
 </style>
 <script>if(new URLSearchParams(location.search).get('b'))document.documentElement.classList.add('pubmode')</script>
 </head>
@@ -1208,6 +1236,7 @@ body.glo #cliB{display:none}
       <div class="fld"><label>Password</label><input id="lp" type="password" autocomplete="current-password" placeholder="••••••••"><button class="eye" data-eye="lp" type="button">SHOW</button></div>
       <div class="between"><label class="chk" style="margin:0"><input type="checkbox"> Keep me signed in</label><a href="#login" onclick="return false">Forgot password?</a></div>
       <button class="btn p" id="signin">Sign in</button>
+      <div class="or">or continue with</div><div class="sso" data-sso="stack"></div>
       <div class="or">New to ABENWERK?</div>
       <button class="btn o" id="toSignup">Create an account →</button>
       <div class="offer" id="offer" title="Tap for the next one"><div class="ic" id="offerIc">◎</div><div class="tx" id="offerTx"></div><div class="pg" id="offerPg"></div></div>
@@ -1223,6 +1252,7 @@ body.glo #cliB{display:none}
         <!-- STEP 1 -->
         <div class="step on" data-step="0">
           <h2>Let’s start with you</h2><p class="sub">The person behind the business.</p>
+          <div class="sso row3" data-sso="row"></div><div class="or" style="margin:6px 0 18px">or sign up with email</div>
           <div class="fld"><label>Legal full name (business owner)</label><input name="owner" required minlength="3" autocomplete="name" placeholder="As on your ID"><div class="msg">Enter your full legal name.</div></div>
           <div class="fld"><label>Business / company name</label><input name="biz" required minlength="2" autocomplete="organization" placeholder="Registered name"><div class="msg">Enter your business name.</div></div>
           <div class="row">
@@ -1576,7 +1606,7 @@ async function login(){
 }
 $('#signin').addEventListener('click',login);
 ['lu','lp'].forEach(i=>$('#'+i).addEventListener('keydown',e=>{if(e.key==='Enter')login()}));
-sb.auth.getSession().then(r=>{if(!PUBSLUG&&r.data.session)setTimeout(openDash,2000)});
+sb.auth.getSession().then(r=>{if(!PUBSLUG&&r.data.session)setTimeout(()=>window.abwGate?window.abwGate(r.data.session):openDash(),2000)});
 
 /* logo transition between login and sign up */
 const app=$('#app'),wipe=$('#wipe');let busy=false;
@@ -1590,6 +1620,7 @@ function logoWipe(mid){
   setTimeout(()=>{wipe.classList.remove('open');busy=false},2650);
 }
 function bizSignup(){
+  if(window.GOOGLE)window.gPrep();
   logoWipe(()=>app.classList.add('signup'));
   setTimeout(()=>{const f=$('.step.on input');f&&f.focus({preventScroll:true})},2300);
 }
@@ -1690,7 +1721,7 @@ function validate(n){
   if(!ok){const b=$('.step.on .bad');b&&b.scrollIntoView({block:'center',behavior:'smooth'})}
   return ok;
 }
-const friendly=m=>/database error|already/i.test(m)?'That email or username is already in use.':/password/i.test(m)?'Choose a stronger password.':m;
+const friendly=m=>/finish_oauth_signup|schema cache/i.test(m)?'Google sign-up needs the v8 SQL installed in Supabase (function finish_oauth_signup is missing).':/database error|already|username/i.test(m)?'That email or username is already in use.':/password/i.test(m)?'Choose a stronger password.':m;
 async function userFree(){
   const r=await sb.rpc('username_available',{u:$('#su').value.trim().toLowerCase()});
   return r.error?true:r.data!==false;
@@ -1699,7 +1730,7 @@ async function submit(){
   const v=n=>(document.querySelector('[name='+n+']').value||'').trim(),b=$('#next');
   b.disabled=true;b.textContent='Creating…';
   const redirect=location.protocol.indexOf('http')===0?location.href.split('#')[0]:undefined;
-  const r=await sb.auth.signUp({email:v('email'),password:$('#sp').value,options:{emailRedirectTo:redirect,data:{
+  const r=await (window.GOOGLE?window.gFinish:p=>sb.auth.signUp(p))({email:v('email'),password:$('#sp').value,options:{emailRedirectTo:redirect,data:{
     owner_name:v('owner'),business_name:v('biz'),phone:v('phone'),username:v('user').toLowerCase(),category:v('ind'),team_size:v('size'),
     country:v('ctry'),city:LOC.city||LOC.name,place_name:LOC.name,address:LOC.address||'',county:LOC.county||'',lat:LOC.lat,lng:LOC.lng,hours:HRS.hours,closed_holidays:HRS.closed_holidays,closed_dates:HRS.closed_dates,website:v('web'),description:v('desc'),goals:$$('.chips input:checked + span').map(s=>s.textContent),
     plan:document.querySelector('[name=plan]:checked').value.toLowerCase(),marketing_opt_in:$('#t3').checked,terms_accepted:true,terms_version:'v1'}}});
@@ -1830,8 +1861,10 @@ function openRole(){
   <button class="rcc job" data-r="job"><em class="rcf">FREE</em><i>🧑‍💼</i><h2>I'm a Job seeker</h2><small>Looking for work</small><ul><li>Be seen by employers on the home grid</li><li>Appeal directly to businesses</li><li>Verified profile, private documents</li></ul><span class="rcg2">Start my application →</span></button></div>
   <p class="rcn">Already registered? <a id="rcl">Back to sign in</a></p></div>`;
   document.body.appendChild(d);document.querySelectorAll('#rc [data-logo]').forEach(e=>e.innerHTML=LOGO);
-  d.querySelector('.rcx').onclick=()=>{closeRole()};d.querySelector('#rcl').onclick=()=>{closeRole()};
+  d.querySelector('.rcx').onclick=()=>{window.GOOGLE?gCancel():closeRole()};d.querySelector('#rcl').onclick=()=>{window.GOOGLE?gCancel():closeRole()};
+  if(window.GOOGLE)window.gRoleText(d);
   d.onclick=e=>{const c=e.target.closest('[data-r]');if(!c)return;
+    if(window.GOOGLE)return window.gChoose(c.dataset.r);
     if(c.dataset.r==='biz'){closeRole();if(window.__PREVIEW&&dashOpen){$('#dash').style.display='none';$('#app').style.display=''}bizSignup()}
     else{closeRole();openSeekerWizard({mode:window.__PREVIEW?'preview':'new'})}};
   requestAnimationFrame(()=>d.classList.add('on'))}
@@ -1847,7 +1880,7 @@ function openSeekerWizard(o){
   o=o||{};const mode=o.mode||'new',D=newD(),cats=[...document.querySelectorAll('[name=ind] option')].filter(x=>x.value).map(x=>[x.value,x.textContent]);
   if(o.row){const r=o.row;Object.assign(D,{first:r.first_name||'',middle:r.middle_name||'',last:r.last_name||'',dob:r.dob||'',sex:r.sex||'',nat:r.nationality||'KE',lat:r.lat,lng:r.lng,city:r.city||'',country:r.country||'',relocate:!!r.relocate,field:r.field||'',job:r.job_title||'',edu:r.edu_level||'',qual:r.qualifications||'',exp:r.exp_years==null?'na':'yes',expYears:String(r.exp_years==null?2:r.exp_years),expText:r.exp_text||'',idType:r.id_type||'National ID',idNo:r.id_number||'',phone:r.phone||'',nameDisplay:r.name_display||'initial',showSex:r.show_sex!==false});
     D.keep={photo_url:r.photo_url,id_photo_path:r.id_photo_path,docs:r.docs||[]};D.faceUrl=r.photo_url||''}
-  const withAcct=mode!=='resume',ST=['You','Place','Work','Papers','Identity','Finish'];let cur=0,busy=false;
+  const P=window.__SKPRE;if(P&&!D.first&&!D.last)Object.assign(D,P);const withAcct=mode!=='resume',ST=['You','Place','Work','Papers','Identity','Finish'];let cur=0,busy=false;
   const w=document.createElement('div');w.className='jw';w.innerHTML=`<div class="jwb"></div><div class="jwc"><div class="jwh"><div class="logo" data-logo style="width:34px"></div><div class="jwt"><b>Job seeker application</b><small>${mode==='preview'?'PREVIEW · nothing is saved':'Free · takes about 5 minutes'}</small></div><button class="jwx" aria-label="Close">✕</button></div>
   <div class="jws" id="jws">${ST.map((s,i)=>`<span data-i="${i}"><i>${i+1}</i>${s}</span>`).join('')}</div><div class="jwp"><i id="jwp"></i></div><div class="jwm" id="jwm"></div>
   <div class="jwf"><button class="jwg" id="jwback">← Back</button><span id="jwerr"></span><button class="jwn" id="jwnext">Continue →</button></div></div>`;
@@ -2089,7 +2122,7 @@ const avStyle=b=>b.photo_url&&/^https:\/\//.test(b.photo_url)?` style="backgroun
 function cardHTML(b,n){
   const th=TH[b.banner_theme]||TH.amber,mine=b.owner_id===S.uid&&!!S.uid,ls=S.links.get(b.id);
   const cat=(S.cats.find(c=>c.slug===b.category)||{}).label||'Business';
-  return `<article class="card" data-biz="${esc(b.id)}" style="--c1:${th[0]};--c2:${th[1]};--n:${n}"><div class="bn">${bannerImg(b)}${b.banner_url?'':MK}<span class="cat">${esc(cat)}</span><span class="rt">★ ${Number(b.rating||0).toFixed(1)}</span></div>
+  return `<article class="card" data-biz="${esc(b.id)}" style="--c1:${th[0]};--c2:${th[1]};--n:${n}"><div class="bn"${bannerStyle(b)}>${b.banner_url?'':MK}<span class="cat">${esc(cat)}</span><span class="rt">★ ${Number(b.rating||0).toFixed(1)}</span></div>
   <div class="cb">${AV(b)}<h3>${nameLink(b)}${b.is_verified?'<span class="vf">✓</span>':''}</h3>
   <p>${esc(b.tagline||b.description||'New on ABENWERK')}</p><small>${bflag(b,16)}${esc(b.place_name||b.city||'')}${mine?' · Your business':''}${b.is_bot?'':' · <span data-fc="'+esc(b.id)+'">'+fnum(b.follower_count)+'</span> followers'}</small>${siteLink(b)}${statusHTML(b)}
   <div class="act"><button class="hb ${S.liked.has(b.id)?'on':''}" data-id="${b.id}" aria-label="Like">${ic('heart')}<span>${b.like_count||0}</span></button>
@@ -2102,7 +2135,6 @@ function renderChips(){
 function renderGrid(){
   const l=S.biz.filter(b=>(S.cat==='all'||b.category===S.cat)&&(!S.open||openStatus(b).open)&&(!S.q||[b.name,b.tagline,b.city,b.category].join(' ').toLowerCase().includes(S.q)));
   $('#hs').textContent=l.length+' business'+(l.length===1?'':'es')+' on ABENWERK';
-  {const g=$('#grid');g.classList.toggle('ng',g.querySelectorAll('.card').length>2)}
   $('#grid').innerHTML=l.length?withRow(l.map((b,i)=>cardHTML(b,Math.min(i,12)))).join(''):'<div class="empty">No businesses match that filter yet.</div>';
 }
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-o'))S.open=!S.open;else S.cat=b.dataset.c;renderChips();renderGrid()});
@@ -3645,10 +3677,6 @@ function startRoute(){
   return r;
 }
 
-/* smooth scroll: no hover work while the wheel/finger is moving */
-{let t=0;document.addEventListener('scroll',()=>{if(!t)document.body.classList.add('scr');clearTimeout(t);t=setTimeout(()=>{t=0;document.body.classList.remove('scr')},140)},{capture:true,passive:true})}
-const bannerImg=b=>b.banner_url&&/^https:\/\//.test(b.banner_url)?'<img class="bi" loading="lazy" decoding="async" alt="" src="'+esc(b.banner_url)+'">':'';
-
 /* ---------- boot ---------- */
 (async function(){
   let demo=false;
@@ -3684,6 +3712,134 @@ const bannerImg=b=>b.banner_url&&/^https:\/\//.test(b.banner_url)?'<img class="b
   if(demo)toast('Demo mode — could not reach Supabase');
 })();
 }
+</script>
+<script>
+/* ===== v12: Google sign-in (Facebook + Apple still "coming soon") ===== */
+(function(){
+const I={
+google:'<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>',
+facebook:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>',
+apple:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>'};
+const N={google:'Google',facebook:'Facebook',apple:'Apple'},$1=s=>document.querySelector(s);
+document.querySelectorAll('[data-sso]').forEach(box=>{
+  const stack=box.dataset.sso==='stack';
+  box.innerHTML='<div class="sserr" role="alert"></div>'+['google','facebook','apple'].map(k=>'<button type="button" class="ssb ssb-'+k+'" data-k="'+k+'" aria-label="'+(stack?'Continue':'Sign up')+' with '+N[k]+'"><span class="ssbi">'+I[k]+'</span><span class="ssbt">'+(stack?'Continue with '+N[k]:N[k])+'</span></button>').join('');
+  if(!stack)box.style.gridTemplateColumns='repeat(3,1fr)';
+});
+/* keep the hero animations quiet while the form scrolls (smoother on phones) */
+(function(){const ap=$1('#app');let t;document.querySelectorAll('.view').forEach(v=>v.addEventListener('scroll',()=>{ap.classList.add('scr');clearTimeout(t);t=setTimeout(()=>ap.classList.remove('scr'),180)},{passive:true}))})();
+
+/* ---- plain-language errors ---- */
+const RULES=[
+ [/provider is not enabled|unsupported provider|not.*enabled/i,'Google sign-in is switched off','In Supabase open Authentication → Sign In / Providers → Google, turn it on, paste the Client ID and Secret, and save.'],
+ [/unable to exchange external code|invalid_client|unauthorized_client|client secret|invalid_grant/i,'Google rejected ABENWERK’s keys','The Client ID or Client Secret saved in Supabase does not match Google Cloud. Re-copy both from Google Cloud → Clients (no spaces), save them in Supabase, and try again.'],
+ [/database error saving new user|database error/i,'Google worked, but your account could not be created','Supabase’s sign-up trigger rejected a Google user (it expects an email sign-up form). Run the v8 SQL for Google accounts, then try again.'],
+ [/access_denied|user denied|cancel/i,'Google sign-in was cancelled','No problem. Tap Google again when you are ready.'],
+ [/bad_oauth_state|state.*(expired|invalid|missing)|flow.?state/i,'The sign-in session expired','This happens when the browser blocks cookies or the tab sat too long. Try again, and avoid private or in-app browsers.'],
+ [/bad_oauth_callback|missing.*(code|state)/i,'Google did not return the sign-in details','Please try again. If it keeps happening, check the redirect URI in Google Cloud matches your Supabase callback exactly.'],
+ [/signup.*disabled|signups not allowed/i,'New sign-ups are turned off','In Supabase → Authentication → Sign In / Providers, enable “Allow new users to sign up”.'],
+ [/email.*(not|un).*verif|needs_verification/i,'Google could not confirm your email','Use a Google account whose email is verified.'],
+ [/identity_already_exists|email_exists|already.*(registered|linked)/i,'That email already has an ABENWERK account','Sign in with your password once, or use the same Google account that was linked before.'],
+ [/user_banned|banned/i,'This account is blocked','Contact ABENWERK support.'],
+ [/redirect|site url|not allowed/i,'This address is not allowed to sign in','Add this page’s address to Supabase → Authentication → URL Configuration → Redirect URLs.'],
+ [/failed to fetch|network|load failed|timeout/i,'Could not reach the server','Check your internet connection and try again.']
+];
+function explain(raw){const m=String(raw||'');for(const [re,t,h] of RULES)if(re.test(m))return[t,h];return['Google sign-in failed','Something unexpected happened. Please try again. If it repeats, send the technical details below to the developer.']}
+function showErr(raw,code){
+  const [t,h]=explain((code||'')+' '+raw);
+  document.querySelectorAll('.sserr').forEach(e=>{e.innerHTML='<button type="button" aria-label="Dismiss">×</button><b>'+t+'</b>'+h+'<code>'+String(code?code+': ':'')+String(raw||'').replace(/[<>&]/g,'')+'</code>';e.classList.add('on');e.querySelector('button').onclick=()=>e.classList.remove('on')});
+  if(window.toast)toast(t);console.error('[google-auth]',code,raw);
+}
+function clearErr(){document.querySelectorAll('.sserr').forEach(e=>e.classList.remove('on'))}
+
+/* ---- errors that come back in the URL after Google redirects here ---- */
+(function(){
+  const h=new URLSearchParams(location.hash.slice(1)),q=new URLSearchParams(location.search),g=k=>h.get(k)||q.get(k);
+  const er=g('error'),de=g('error_description'),co=g('error_code');
+  if(!er&&!de)return;
+  ['error','error_description','error_code','error_uri'].forEach(k=>q.delete(k));
+  history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:''));
+  setTimeout(()=>showErr((de||er||'').replace(/\+/g,' '),co||er),400);
+})();
+
+/* ---- Google button ---- */
+async function google(b){
+  clearErr();
+  if(!/^https?:$/.test(location.protocol))return showErr('Open ABENWERK from its web address (or http://localhost), not as a file on your computer. Google refuses file:// pages.','file_protocol');
+  b.classList.add('busy');
+  try{
+    const r=await fetch(sb.supabaseUrl+'/auth/v1/settings',{headers:{apikey:sb.supabaseKey}});
+    if(!r.ok)throw new Error('Supabase answered '+r.status);
+    const j=await r.json();
+    if(j.external&&j.external.google===false)throw new Error('provider is not enabled');
+    const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:'select_account'}}});
+    if(error)throw error;
+  }catch(e){b.classList.remove('busy');showErr(e.message||e,e.code||e.name)}
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.ssb');if(!b||b.classList.contains('busy'))return;
+  if(b.dataset.k==='google')return google(b);
+  b.classList.add('busy');setTimeout(()=>{b.classList.remove('busy');toast('Login/signup option coming soon')},650);
+});
+
+/* ---- after Google returns: existing account -> dashboard, new one -> finish setting up ---- */
+const gname=u=>{const m=u.user_metadata||{};return(m.full_name||m.name||'').trim()};
+const gsplit=u=>{const m=u.user_metadata||{},n=gname(u).split(/\s+/);return{first:m.given_name||n[0]||'',last:m.family_name||(n.length>1?n.slice(1).join(' '):'')}};
+const gsug=u=>{let x=((u.email||'').split('@')[0]||'').toLowerCase().replace(/[^a-z0-9_.]/g,'').slice(0,20);return x.length>=3?x:'user'+Math.floor(1000+Math.random()*9000)};
+window.abwGate=async function(sess){
+  const u=sess.user,prov=(u.app_metadata&&u.app_metadata.provider)||'email';
+  if(prov==='email')return openDash();
+  try{const r=await sb.from('profiles').select('id').eq('id',u.id).maybeSingle();if(r.data)return openDash()}catch(e){console.error(e)}
+  window.GOOGLE={user:u};
+  toast('Signed in with Google ✓ Let’s finish your profile');
+  openRole();
+};
+window.gRoleText=d=>{
+  const h=d.querySelector('.rch p');if(h)h.textContent='Signed in as '+(gname(GOOGLE.user)||GOOGLE.user.email)+'. Pick one, then finish a few details. An account is either a business or a job seeker, and it can’t be switched later.';
+  const l=d.querySelector('#rcl');if(l){l.textContent='Use a different account';l.parentNode.firstChild.textContent='Not you? '}
+};
+window.gCancel=async()=>{if(!confirm('Cancel and sign out of Google?'))return;try{await sb.auth.signOut()}catch(e){}history.replaceState(null,'',location.pathname+location.search);location.reload()};
+document.addEventListener('click',e=>{if(window.GOOGLE&&e.target.closest('#toLogin')){e.stopImmediatePropagation();e.preventDefault();gCancel()}},true);
+window.gChoose=r=>{closeRole();r==='biz'?bizSignup():gSeeker()};
+window.gPrep=()=>{
+  const u=GOOGLE.user,$f=n=>document.querySelector('[name='+n+']');
+  if(!$f('owner').value)$f('owner').value=gname(u);
+  $f('email').value=u.email||'';$f('email').readOnly=true;
+  if(!$f('user').value)$f('user').value=gsug(u);
+  const sp=document.getElementById('sp');sp.required=false;sp.removeAttribute('minlength');sp.closest('.fld').style.display='none';
+  const row=document.querySelector('#signup .sso');if(row){row.style.display='none';if(row.nextElementSibling)row.nextElementSibling.style.display='none'}
+  const st=document.querySelector('.step[data-step="0"]');
+  if(!st.querySelector('.gbn')){const d=document.createElement('div');d.className='gbn';d.innerHTML=I.google+'<span>Signed in with Google as <b>'+(u.email||'')+'</b>. Finish your business details below. No ABENWERK password needed.</span>';st.querySelector('.sub').after(d)}
+};
+/* business: save everything we collected, no signUp needed (the account already exists) */
+window.gFinish=async p=>{
+  try{
+    const d=Object.assign({},p.options.data,{abw_done:true,terms_accepted:true});
+    const r=await sb.rpc('finish_oauth_signup',{p:d});if(r.error)return{error:r.error};
+    try{await sb.auth.updateUser({data:d})}catch(e){}
+    const s=(await sb.auth.getSession()).data.session;
+    return{data:{user:{identities:[1]},session:s},error:null}
+  }catch(e){return{error:e}}
+};
+/* job seeker: pick a username, then the existing "Finish your application" page takes over */
+function askUser(def){return new Promise(res=>{
+  const d=document.createElement('div');d.className='gm';
+  d.innerHTML='<div class="gmc"><h3>Choose your username</h3><p>This is your public @name. Letters, numbers, _ or .</p><input id="gmu" autocapitalize="off" spellcheck="false" maxlength="30"><input id="gmp" type="tel" autocomplete="tel" placeholder="Phone number (required)"><div class="gme"></div><button class="btn p" type="button">Continue →</button></div>';
+  document.body.appendChild(d);const i=d.querySelector('input'),m=d.querySelector('.gme'),b=d.querySelector('button');i.value=def;i.focus();
+  const ph=d.querySelector('#gmp'),go=async()=>{const v=i.value.trim().toLowerCase();if(!/^[a-z0-9_.]{3,}$/.test(v)){m.textContent='3+ letters, numbers, _ or .';return}
+    if(ph.value.replace(/\D/g,'').length<7){m.textContent='Enter a real phone number.';return}
+    b.disabled=true;b.textContent='Checking…';const r=await sb.rpc('username_available',{u:v});b.disabled=false;b.textContent='Continue →';
+    if(r.data===false){m.textContent='That username is taken.';return}d.remove();res({u:v,phone:ph.value.trim()})};
+  b.onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()}})}
+async function gSeeker(){
+  const u=GOOGLE.user,a=await askUser(gsug(u));
+  const d={role:'seeker',owner_name:gname(u),username:a.u,phone:a.phone,terms_accepted:true,terms_version:'seeker-v1'};
+  const r=await sb.rpc('finish_oauth_signup',{p:d});
+  if(r.error){toast(/finish_oauth_signup|schema cache/i.test(r.error.message)?'Google sign-up needs the v8 SQL installed in Supabase (finish_oauth_signup is missing).':/taken|duplicate|unique/i.test(r.error.message)?'That username is taken.':'Could not save: '+r.error.message);return gSeeker()}
+  try{await sb.auth.updateUser({data:Object.assign({abw_done:true},d)})}catch(e){}
+  window.__SKPRE=Object.assign(gsplit(u),{phone:a.phone});window.GOOGLE=null;openDash();
+}
+})();
 </script>
 </body>
 </html>
